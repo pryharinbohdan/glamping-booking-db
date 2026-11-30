@@ -9,18 +9,18 @@ IM*AN.md
 backups/
 pg-data/
 redis-data/
-*.dump
-*.sql.gz
 
 # Python / Backend
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
 .venv/
 venv/
 .pytest_cache/
 .coverage
 htmlcov/
+*.egg-info/
 
 # Frontend (Node / Vite / React)
 node_modules/
@@ -32,4 +32,3 @@ dist/
 .DS_Store
 .idea/
 .vscode/
-*.log
