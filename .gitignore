@@ -9,6 +9,8 @@ IM*AN.md
 backups/
 pg-data/
 redis-data/
+*.dump
+*.sql.gz
 
 # Python / Backend
 __pycache__/
@@ -32,3 +34,4 @@ dist/
 .DS_Store
 .idea/
 .vscode/
+*.log
