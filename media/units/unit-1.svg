@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#52796f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <circle cx="660" cy="110" r="45" fill="#fde68a" opacity="0.85"/>
+  <path d="M0 360 Q200 290 400 350 T800 340 L800 500 L0 500 Z" fill="#1b4332"/>
+  <path d="M0 400 Q260 340 520 390 T800 380 L800 500 L0 500 Z" fill="#2d6a4f"/>
+  <polygon points="270,360 400,220 530,360" fill="#d97706"/>
+  <rect x="365" y="295" width="70" height="65" rx="6" fill="#fef3c7" opacity="0.9"/>
+  <text x="400" y="455" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="bold" fill="#ecfdf5">Тент Хвоя-1</text>
+</svg>
