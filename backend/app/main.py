@@ -1,29 +1,39 @@
+from contextlib import asynccontextmanager
 import time
 import uuid
 
 from fastapi import FastAPI, Request, Response
 
+from app.api.v1.auth import router as auth_router
 from app.api.v1.health import router as health_router
 from app.core.config import get_settings
+from app.core.db import engine
+from app.core.exceptions import register_exception_handlers
 from app.core.logging import request_id_ctx, setup_logging, user_id_ctx
+from app.core.redis import close_redis, init_redis
+from app.core.security import extract_client_ip
 
 settings = get_settings()
 logger = setup_logging()
 
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    init_redis()
+    try:
+        yield
+    finally:
+        await close_redis()
+        await engine.dispose()
+
+
 app = FastAPI(
     title=settings.APP_NAME,
     version="0.1.0",
+    lifespan=lifespan,
 )
 
-
-def _extract_client_ip(request: Request) -> str | None:
-    real_ip = request.headers.get("X-Real-IP")
-    if real_ip:
-        return real_ip.strip()
-    forwarded_for = request.headers.get("X-Forwarded-For")
-    if forwarded_for:
-        return forwarded_for.split(",")[0].strip()
-    return request.client.host if request.client else None
+register_exception_handlers(app)
 
 
 @app.middleware("http")
@@ -33,7 +43,7 @@ async def request_logging_middleware(request: Request, call_next) -> Response:
     usr_token = user_id_ctx.set(None)
     start = time.perf_counter()
     status_code = 500
-    ip = _extract_client_ip(request)
+    ip = extract_client_ip(request)
 
     try:
         response = await call_next(request)
@@ -51,7 +61,7 @@ async def request_logging_middleware(request: Request, call_next) -> Response:
                 "status": status_code,
                 "duration_ms": duration_ms,
                 "ip": ip,
-                "user_id": user_id_ctx.get(),
+                "user_id": getattr(request.state, "user_id", user_id_ctx.get()),
             },
         )
         request_id_ctx.reset(req_token)
@@ -59,3 +69,4 @@ async def request_logging_middleware(request: Request, call_next) -> Response:
 
 
 app.include_router(health_router, prefix="/api/v1")
+app.include_router(auth_router, prefix="/api/v1")
