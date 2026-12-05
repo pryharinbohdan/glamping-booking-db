@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { RequireAuth } from "./components/RequireAuth";
+import { RequireRole } from "./components/RequireRole";
 import { AuthProvider } from "./context/AuthContext";
 import { BookingCheckoutPage } from "./pages/BookingCheckoutPage";
 import { CatalogPage } from "./pages/CatalogPage";
@@ -9,6 +10,8 @@ import { MockBankPage } from "./pages/MockBankPage";
 import { MyBookingsPage } from "./pages/MyBookingsPage";
 import { RegisterPage } from "./pages/RegisterPage";
 import { UnitDetailPage } from "./pages/UnitDetailPage";
+import { ManagerBookingsPage } from "./pages/manager/ManagerBookingsPage";
+import { ManagerInventoryPage } from "./pages/manager/ManagerInventoryPage";
 
 export function App() {
   return (
@@ -43,6 +46,22 @@ export function App() {
                 <RequireAuth>
                   <MockBankPage />
                 </RequireAuth>
+              }
+            />
+            <Route
+              path="/manager/inventory"
+              element={
+                <RequireRole role="manager">
+                  <ManagerInventoryPage />
+                </RequireRole>
+              }
+            />
+            <Route
+              path="/manager/bookings"
+              element={
+                <RequireRole role="manager">
+                  <ManagerBookingsPage />
+                </RequireRole>
               }
             />
             <Route path="*" element={<Navigate to="/" replace />} />

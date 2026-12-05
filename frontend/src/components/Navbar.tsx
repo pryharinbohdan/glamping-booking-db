@@ -16,14 +16,14 @@ export function Navbar() {
   return (
     <header className="border-b border-stone-200 bg-white">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5">
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center gap-6">
           <Link to="/" className="flex items-center gap-2 text-lg font-bold text-emerald-900">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-700 text-sm text-white">
               GB
             </span>
             <span>Glamping Booking</span>
           </Link>
-          <nav className="flex items-center gap-4 text-sm font-medium text-stone-600">
+          <nav className="flex flex-wrap items-center gap-4 text-sm font-medium text-stone-600">
             <Link to="/" className="hover:text-emerald-800">
               Каталог
             </Link>
@@ -31,6 +31,22 @@ export function Navbar() {
               <Link to="/bookings/my" className="hover:text-emerald-800">
                 Мої бронювання
               </Link>
+            )}
+            {user?.role === "manager" && (
+              <>
+                <Link
+                  to="/manager/inventory"
+                  className="rounded-lg bg-emerald-50 px-2.5 py-1 text-emerald-800 hover:bg-emerald-100"
+                >
+                  Інвентар
+                </Link>
+                <Link
+                  to="/manager/bookings"
+                  className="rounded-lg bg-emerald-50 px-2.5 py-1 text-emerald-800 hover:bg-emerald-100"
+                >
+                  Броні та звіти
+                </Link>
+              </>
             )}
           </nav>
         </div>
