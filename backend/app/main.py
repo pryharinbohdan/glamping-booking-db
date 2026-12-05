@@ -5,9 +5,12 @@ import uuid
 from fastapi import FastAPI, Request, Response
 
 from app.api.v1.auth import router as auth_router
+from app.api.v1.bookings import router as bookings_router
 from app.api.v1.catalog import router as catalog_router
 from app.api.v1.health import router as health_router
 from app.api.v1.manager_catalog import router as manager_catalog_router
+from app.api.v1.manager_operations import router as manager_operations_router
+from app.api.v1.payments import router as payments_router
 from app.core.config import get_settings
 from app.core.db import engine
 from app.core.exceptions import register_exception_handlers
@@ -74,3 +77,6 @@ app.include_router(health_router, prefix="/api/v1")
 app.include_router(auth_router, prefix="/api/v1")
 app.include_router(catalog_router, prefix="/api/v1")
 app.include_router(manager_catalog_router, prefix="/api/v1")
+app.include_router(bookings_router, prefix="/api/v1")
+app.include_router(payments_router, prefix="/api/v1")
+app.include_router(manager_operations_router, prefix="/api/v1")
