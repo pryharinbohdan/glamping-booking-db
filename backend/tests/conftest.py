@@ -19,20 +19,11 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 from sqlalchemy.pool import NullPool
 
 # Налаштовуємо тестове оточення ДО імпорту app.main, щоб не зачепити основну БД і Redis db=0.
-TEST_OWNER_DB_URL = os.getenv(
-    "TEST_OWNER_DATABASE_URL",
-    "postgresql+asyncpg://glamping_owner:glamping_owner_secret_change_me@postgres:5432/glamping_test",
-)
-TEST_APP_DB_URL = os.getenv(
-    "TEST_APP_DATABASE_URL",
-    "postgresql+asyncpg://glamping_app:glamping_app_secret_change_me@postgres:5432/glamping_test",
-)
+TEST_OWNER_DB_URL = os.environ["TEST_OWNER_DATABASE_URL"]
+TEST_APP_DB_URL = os.environ["TEST_APP_DATABASE_URL"]
 TEST_REDIS_URL = os.getenv("TEST_REDIS_URL", "redis://redis:6379/1")
 NGINX_BASE_URL = os.getenv("TEST_NGINX_URL", "http://nginx")
-MAIN_OWNER_DB_URL = os.getenv(
-    "MAIN_OWNER_DATABASE_URL",
-    "postgresql+asyncpg://glamping_owner:glamping_owner_secret_change_me@postgres:5432/glamping_db",
-)
+MAIN_OWNER_DB_URL = os.environ["MAIN_OWNER_DATABASE_URL"]
 
 os.environ["DATABASE_URL"] = TEST_APP_DB_URL
 os.environ["MIGRATION_DATABASE_URL"] = TEST_OWNER_DB_URL
