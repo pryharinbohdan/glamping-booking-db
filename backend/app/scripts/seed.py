@@ -25,7 +25,9 @@ async def _get_or_create_role(session: AsyncSession, name: str, description: str
 
 async def _ensure_manager_user(session: AsyncSession, manager_role: Role) -> None:
     email = os.getenv("SEED_MANAGER_EMAIL", "manager@glamping.local")
-    raw_password = os.getenv("SEED_MANAGER_PASSWORD", "Manager123!")
+    raw_password = os.getenv("SEED_MANAGER_PASSWORD")
+    if not raw_password:
+        raise RuntimeError("Задайте SEED_MANAGER_PASSWORD у .env")
 
     existing = await session.scalar(select(User).where(User.email == email))
     if existing is not None:
