@@ -6,9 +6,9 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-glamping_db}
       POSTGRES_TEST_DB: ${POSTGRES_TEST_DB:-glamping_test}
       POSTGRES_USER: ${POSTGRES_USER:-glamping_owner}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-glamping_owner_secret_change_me}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required_POSTGRES_PASSWORD}
       POSTGRES_APP_USER: ${POSTGRES_APP_USER:-glamping_app}
-      POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD:-glamping_app_secret_change_me}
+      POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD:?required_POSTGRES_APP_PASSWORD}
       TZ: ${TZ:-Europe/Kyiv}
       PGTZ: ${TZ:-Europe/Kyiv}
     volumes:
@@ -44,13 +44,13 @@ services:
       dockerfile: Dockerfile
     restart: "no"
     environment:
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-glamping_owner}:${POSTGRES_PASSWORD:-glamping_owner_secret_change_me}@postgres:5432/${POSTGRES_DB:-glamping_db}
-      MIGRATION_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-glamping_owner}:${POSTGRES_PASSWORD:-glamping_owner_secret_change_me}@postgres:5432/${POSTGRES_DB:-glamping_db}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-glamping_owner}:${POSTGRES_PASSWORD:?required_POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-glamping_db}
+      MIGRATION_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-glamping_owner}:${POSTGRES_PASSWORD:?required_POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-glamping_db}
       POSTGRES_APP_USER: ${POSTGRES_APP_USER:-glamping_app}
       TZ: ${TZ:-Europe/Kyiv}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
       SEED_MANAGER_EMAIL: ${SEED_MANAGER_EMAIL:-manager@glamping.local}
-      SEED_MANAGER_PASSWORD: ${SEED_MANAGER_PASSWORD:-Manager123!}
+      SEED_MANAGER_PASSWORD: ${SEED_MANAGER_PASSWORD:?required_SEED_MANAGER_PASSWORD}
     command: ["sh", "-c", "alembic upgrade head && python -m app.scripts.seed"]
     depends_on:
       postgres:
@@ -64,7 +64,7 @@ services:
       dockerfile: Dockerfile
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_APP_USER:-glamping_app}:${POSTGRES_APP_PASSWORD:-glamping_app_secret_change_me}@postgres:5432/${POSTGRES_DB:-glamping_db}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_APP_USER:-glamping_app}:${POSTGRES_APP_PASSWORD:?required_POSTGRES_APP_PASSWORD}@postgres:5432/${POSTGRES_DB:-glamping_db}
       REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
       TZ: ${TZ:-Europe/Kyiv}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
@@ -73,6 +73,11 @@ services:
       SESSION_TTL_SECONDS: ${SESSION_TTL_SECONDS:-86400}
       RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
       RATE_LIMIT_WHITELIST: ${RATE_LIMIT_WHITELIST:-}
+      TEST_OWNER_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-glamping_owner}:${POSTGRES_PASSWORD:?required_POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_TEST_DB:-glamping_test}
+      TEST_APP_DATABASE_URL: postgresql+asyncpg://${POSTGRES_APP_USER:-glamping_app}:${POSTGRES_APP_PASSWORD:?required_POSTGRES_APP_PASSWORD}@postgres:5432/${POSTGRES_TEST_DB:-glamping_test}
+      TEST_REDIS_URL: redis://redis:6379/1
+      MAIN_OWNER_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-glamping_owner}:${POSTGRES_PASSWORD:?required_POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-glamping_db}
+      TEST_NGINX_URL: http://nginx
     depends_on:
       postgres:
         condition: service_healthy

@@ -4,7 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     APP_NAME: str = "Glamping Booking API"
-    DATABASE_URL: str = "postgresql+asyncpg://glamping_app:glamping_app_secret_change_me@postgres:5432/glamping_db"
+    DATABASE_URL: str  # обовʼязкова змінна, задається в .env / docker-compose
     REDIS_URL: str = "redis://redis:6379/0"
     LOG_LEVEL: str = "INFO"
     TZ: str = "Europe/Kyiv"
