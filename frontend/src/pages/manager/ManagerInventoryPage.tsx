@@ -21,12 +21,12 @@ import type { CategoryItem, LocationItem, SortOrder, UnitItem } from "../../type
 type InventoryTab = "units" | "locations" | "categories";
 
 const PRESET_IMAGES = [
-  "/media/units/unit-1.svg",
-  "/media/units/unit-2.svg",
-  "/media/units/unit-3.svg",
-  "/media/units/unit-4.svg",
-  "/media/units/unit-5.svg",
-  "/media/units/unit-6.svg"
+  "/media/units/unit-1.webp",
+  "/media/units/unit-2.webp",
+  "/media/units/unit-3.webp",
+  "/media/units/unit-4.webp",
+  "/media/units/unit-5.webp",
+  "/media/units/unit-6.webp"
 ];
 
 function ActiveBadge({ active }: { active: boolean }) {

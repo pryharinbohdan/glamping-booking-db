@@ -81,7 +81,7 @@ async def test_hybrid_delete_d012_for_units(api_client: httpx.AsyncClient) -> No
             "category_id": 1,
             "name": "Тимчасовий тент",
             "description": "Для тесту D-012",
-            "image_path": "/media/units/unit-1.svg",
+            "image_path": "/media/units/unit-1.webp",
             "is_active": True,
         },
     )

@@ -94,12 +94,12 @@ async def _seed_baseline(session: AsyncSession) -> None:
         text(
             """
             INSERT INTO units (location_id, category_id, name, description, image_path, is_active) VALUES
-              (1, 1, 'Тент «Хвоя-1»', 'Опис 1', '/media/units/unit-1.svg', true),
-              (1, 2, 'Купол «Зоряний»', 'Опис 2', '/media/units/unit-2.svg', true),
-              (1, 3, 'Барнхаус «Озерний»', 'Опис 3', '/media/units/unit-3.svg', true),
-              (2, 1, 'Тент «Полонина»', 'Опис 4', '/media/units/unit-4.svg', true),
-              (2, 2, 'Купол «Говерла View»', 'Опис 5', '/media/units/unit-5.svg', true),
-              (2, 3, 'Барнхаус «Смерека»', 'Опис 6', '/media/units/unit-6.svg', true)
+              (1, 1, 'Тент «Хвоя-1»', 'Опис 1', '/media/units/unit-1.webp', true),
+              (1, 2, 'Купол «Зоряний»', 'Опис 2', '/media/units/unit-2.webp', true),
+              (1, 3, 'Барнхаус «Озерний»', 'Опис 3', '/media/units/unit-3.webp', true),
+              (2, 1, 'Тент «Полонина»', 'Опис 4', '/media/units/unit-4.webp', true),
+              (2, 2, 'Купол «Говерла View»', 'Опис 5', '/media/units/unit-5.webp', true),
+              (2, 3, 'Барнхаус «Смерека»', 'Опис 6', '/media/units/unit-6.webp', true)
             """
         )
     )
